@@ -2,9 +2,9 @@
 
 <img src="./yuri_radeevich.png" alt="Юрий Радеевич" width="130" height="130" style="border-radius:50%; box-shadow:0 8px 24px rgba(0,0,0,0.25); margin-bottom:12px;" />
 
-# Юрий Радеевич · Telegram-инженер & Fullstack Архитектор
+# Юрий Радеевич · Цифровые сервисы для бизнеса: веб, Telegram, MAX, VK
 
-**Проектирую и собираю Telegram Mini Apps, AI-ассистентов и веб-сервисы на чистом коде (FastAPI + React)**
+**Проектирую и собираю цифровые сервисы на чистом коде (FastAPI + React): веб-приложения, ботов и Mini Apps для Telegram, MAX и VK, AI-ассистентов**
 *Исходный код — в вашем GitHub с первого дня · Документация и схема БД входят в работу*
 
 [![Website](https://img.shields.io/badge/Официальный_сайт-radeevich.ru-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://radeevich.ru)
