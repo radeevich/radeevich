@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="canonical" href="https://radeevich.ru/"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Гастробар — паназиатское меню, робата и бронь (демо-стенд)</title>
+
+  <link rel="stylesheet" href="/assets/hedo.css?v=1">
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand-link" aria-label="Гастробар — на главную">
+      <span style="font-family:Georgia,serif;font-size:26px;letter-spacing:8px;color:var(--sage-light);font-weight:600">ГАСТРОБАР</span>
+      <span class="brand-sub">Паназия · Робата · Бар</span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#menu">Меню и доставка</a>
+      <a href="#experiences">Коктейльная комната</a>
+      <a href="#events">Праздники −15%</a>
+      <a href="#chef">Шеф и интерьер</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="cart-pill-btn" onclick="openCartModal()" aria-label="Открыть заказ">
+        <span>🛍</span>
+        <span id="headerCartTotal">Доставка</span>
+        <span class="cart-count-badge" id="headerCartCount">0</span>
+      </button>
+      <button type="button" class="btn-book-top" onclick="openBookingModal('Основной зал')">
+        Бронь стола
+      </button>
+      <button type="button" class="burger-btn" onclick="openMobileNav()" aria-label="Меню разделов">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <img loading="lazy" decoding="async" class="hero-bg" src="/images/hedo/img-00.webp" alt="Интерьер гастробара">
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="pill-tag">✦ Гастробар · Философия гедонизма</span>
+            <span class="pill-tag">Демо-стенд · заявки тестовые</span>
+          </div>
+          <h1>Искусство наслаждаться моментом в ритме <em>современной Паназии</em></h1>
+          <p class="hero-lead">
+            Авторская паназиатская кухня на робата-гриле, открытые роллы из-под ножа, уединённый лаунж-зал и Секретная коктейльная комната.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" onclick="openBookingModal('Основной зал')">
+              Забронировать стол
+            </button>
+            <a href="#menu" class="btn-secondary">
+              Смотреть меню с фото →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-perks">
+        <div class="perk-chip" onclick="openBookingModal('День рождения (-15%)')" style="cursor:pointer">
+          <div class="perk-icon">🎁</div>
+          <div>
+            <strong>−15% в День рождения</strong>
+            <small>И комплимент от шефа компаниям от 8 гостей</small>
+          </div>
+        </div>
+        <div class="perk-chip" onclick="openBookingModal('Секретная коктейльная комната')" style="cursor:pointer">
+          <div class="perk-icon">🍸</div>
+          <div>
+            <strong>Secret Cocktail Room</strong>
+            <small>Индивидуальные миксы и азиатская нумерология</small>
+          </div>
+        </div>
+        <div class="perk-chip" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">
+          <div class="perk-icon">🅿️</div>
+          <div>
+            <strong>Адрес демо-стенда</strong>
+            <small>Собственная парковка · рядом метро</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Гастрономическая карта гастробара</div>
+          <h2 class="section-title">Интерактивное меню</h2>
+        </div>
+        <p class="section-sub">
+          Нажмите на любое блюдо, чтобы посмотреть состав и гастропару, или соберите заказ на доставку и самовывоз в один тап.
+        </p>
+      </div>
+
+      <div class="menu-sticky-bar">
+        <div class="cat-tabs" id="catTabs">
+          <button type="button" class="cat-tab active" data-cat="all">Все блюда</button>
+          <button type="button" class="cat-tab" data-cat="starters">Закуски</button>
+          <button type="button" class="cat-tab" data-cat="rolls">Роллы и Открытые</button>
+          <button type="button" class="cat-tab" data-cat="salads">Салаты и Поке</button>
+          <button type="button" class="cat-tab" data-cat="soups">Супы и Лапша</button>
+          <button type="button" class="cat-tab" data-cat="robata">Робата и Горячее</button>
+          <button type="button" class="cat-tab" data-cat="desserts">Десерты и Бар</button>
+        </div>
+      </div>
+
+      <div class="menu-tools-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="menuSearch" class="search-input" placeholder="Поиск: лосось, кимчи, робата, трюфель...">
+        </div>
+        <div class="filter-chips">
+          <button type="button" class="f-chip" data-tag="hit">🔥 Хиты шефа</button>
+          <button type="button" class="f-chip" data-tag="spicy">🌶 С остринкой</button>
+          <button type="button" class="f-chip" data-tag="wine">🥂 К вину и коктейлям</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="experiences">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Три атмосферы под одной крышей</div>
+          <h2 class="section-title">Больше, чем ужин в ресторане</h2>
+        </div>
+        <p class="section-sub">
+          Камерное зонирование из тёплого дерева и живого мха, секретная барная церемония и отдельный лаунж-зал.
+        </p>
+      </div>
+
+      <div class="exp-grid">
+        <article class="exp-card">
+          <div class="exp-media">
+            <img loading="lazy" decoding="async" src="/images/hedo/img-01.webp" alt="Секретная коктейльная комната">
+          </div>
+          <div class="exp-body">
+            <div>
+              <div class="section-kicker">Secret Cocktail Room</div>
+              <h3>Секретная коктейльная комната</h3>
+              <p style="margin-top:8px">
+                Пространство, где время течёт медленнее, а вечер превращается в закрытую церемонию. Коктейльная карта вдохновлена сакральной нумерологией Азии и редкими парфюмированными нотами.
+              </p>
+            </div>
+            <ul class="exp-bullets">
+              <li>Шкатулка ароматов и выбор вкусового кода вечера</li>
+              <li>Индивидуальный микс от шеф-бармена под ваше настроение</li>
+              <li>Камерная посадка для свиданий и закрытых встреч</li>
+            </ul>
+            <div>
+              <button type="button" class="btn-primary" style="width:100%" onclick="openBookingModal('Секретная коктейльная комната')">
+                Записаться в Коктейльную комнату
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-media">
+            <img loading="lazy" decoding="async" src="/images/hedo/img-02.webp" alt="Лаунж-зал">
+          </div>
+          <div class="exp-body">
+            <div>
+              <div class="section-kicker">Lounge</div>
+              <h3>Уединённый Лаунж-зал</h3>
+              <p style="margin-top:8px">
+                Отдельный камерный зал с глубокими мягкими креслами, приглушённым тёплым светом и обволакивающей акустикой для неспешного отдыха вдвоём или своей компанией.
+              </p>
+            </div>
+            <ul class="exp-bullets">
+              <li>Фирменные паровые коктейли с гастрономическими сочетаниями</li>
+              <li>Полное обслуживание по основному меню и барной карте</li>
+              <li>На 3-м этаже — киберспортивное пространство GONZO со спецменю</li>
+            </ul>
+            <div>
+              <button type="button" class="btn-secondary" style="width:100%" onclick="openBookingModal('Лаунж-зал')">
+                Забронировать стол в Лаунж-зале
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="events-banner" id="events">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <div class="section-kicker">Особые события · Дни рождения · Корпоративы</div>
+            <h3 style="font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,3vw,30px);color:var(--sage-light)">
+              Ваш праздник в атмосфере гастробара
+            </h3>
+          </div>
+          <button type="button" class="btn-primary" onclick="openBookingModal('День рождения (-15%)')">
+            Забронировать праздник (−15%)
+          </button>
+        </div>
+
+        <div class="events-perks-grid">
+          <div class="ev-item">
+            <strong>Скидка −15% именинникам</strong>
+            Действует в День рождения и для тёплых семейных или дружеских ужинов.
+          </div>
+          <div class="ev-item">
+            <strong>Комплимент от шефа</strong>
+            При бронировании стола на компанию от 8 гостей — авторский сет от шефа.
+          </div>
+          <div class="ev-item">
+            <strong>Праздничная доставка домой</strong>
+            Накроем гастрономический паназиатский стол с роллами и блюдами робата у вас дома.
+          </div>
+          <div class="ev-item">
+            <strong>3 этажа впечатлений</strong>
+            Основной зал, приватный Лаунж и игровой клуб GONZO на третьем этаже.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chef">
+    <div class="container">
+      <div class="chef-card">
+        <div class="chef-photo-wrap">
+          <img loading="lazy" decoding="async" src="/images/hedo/img-03.webp" alt="Шеф-повар гастробара">
+        </div>
+        <div class="chef-info">
+          <div class="section-kicker">Шеф-повар гастробара</div>
+          <h2 class="section-title">Авторская кухня</h2>
+          <blockquote class="chef-quote">
+            «Четверть века на кухне научили меня главному: высокая Паназия должна быть чувственной, понятной и дарить гостю чистое наслаждение моментом — от хруста открытого ролла до дымка робата-гриля».
+          </blockquote>
+          <p style="color:var(--muted);font-size:14px">
+            В меню гастробара классические японские, тайские и корейские техники соединяются с премиальными продуктами: охлаждённым лососем, камчатским крабом, угольной рыбой и мраморной говядиной.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-strip">
+        <img loading="lazy" decoding="async" src="/images/hedo/img-04.webp" alt="Зал гастробара">
+        <img loading="lazy" decoding="async" src="/images/hedo/img-05.webp" alt="Коллекция саке и эстетика Азии">
+        <img loading="lazy" decoding="async" src="/images/hedo/img-00.webp" alt="Вечерняя атмосфера гастробара">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="contacts-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <div class="section-kicker">Ждём вас в гости</div>
+            <h2 class="section-title">Контакты и часы работы</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn-primary" onclick="openBookingModal('Основной зал')">
+              Забронировать стол онлайн
+            </button>
+            <a class="btn-secondary" href="https://yandex.ru/maps/213/moscow/?ll=37.417140%2C55.719389&z=15" target="_blank" rel="noopener">
+              Построить маршрут ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="lbl">Адрес и парковка</div>
+            <div style="font-weight:600;font-size:15px">Москва · адрес демо-стенда</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px">
+              Рядом метро и парковка.<br>Собственная бесплатная парковка для гостей.
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="lbl">Режим работы</div>
+            <div style="font-size:14px">
+              <strong>Пн – Чт, Вс:</strong> 12:00 – 00:00<br>
+              <strong>Пт – Сб:</strong> 12:00 – 02:00
+            </div>
+            <div style="color:var(--muted);font-size:12.5px;margin-top:4px">Завтраки и основное меню ежедневно</div>
+          </div>
+
+          <div class="contact-box">
+            <div class="lbl">Прямая связь с хостес</div>
+            <a href="tel:+70000000000" style="font-weight:700;font-size:17px;color:var(--gold-bright);display:block">
+              +7 (000) 000-00-00
+            </a>
+            <div style="margin-top:6px;display:flex;gap:12px;font-size:13px;color:var(--sage-light)">
+              <a href="https://wa.me/70000000000" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a>
+              <span style="opacity:0.4">·</span>
+              <a href="#contacts" onclick="event.preventDefault();openBookingModal('Основной зал')" style="text-decoration:underline">Виджет ReMarked</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;align-items:center;gap:12px;color:var(--sage-light)">
+      <span style="font-family:Georgia,serif;font-size:26px;letter-spacing:8px;color:var(--sage-light);font-weight:600">ГАСТРОБАР</span>
+      <span style="color:var(--muted)">© 2026 Гастробар · Демо-стенд</span>
+    </div>
+    <div>Демо-стенд с виджетом ReMarked и модулем доставки</div>
+  </div>
+</footer>
+
+<div class="floating-bar" id="floatingCartBar">
+  <div>
+    <div style="font-size:11.5px;color:var(--muted)">Ваш заказ на доставку / самовывоз</div>
+    <div style="font-size:15px;font-weight:700;color:var(--sage-light)" id="floatingCartSummary">0 блюд · 0 ₽</div>
+  </div>
+  <button type="button" class="btn-primary" style="height:40px;padding:0 16px;font-size:13px" onclick="openCartModal()">
+    Оформить →
+  </button>
+</div>
+
+<div class="modal-backdrop" id="dishModal" onclick="if(event.target===this)closeModal('dishModal')">
+  <div class="modal-sheet" id="dishModalBody"></div>
+</div>
+
+<div class="modal-backdrop" id="bookingModal" onclick="if(event.target===this)closeModal('bookingModal')">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" onclick="closeModal('bookingModal')" aria-label="Закрыть">✕</button>
+    <div id="bookingFormView">
+      <div class="section-kicker">Онлайн-резерв · Интеграция ReMarked</div>
+      <h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px;color:var(--sage-light)">Забронировать стол в гастробаре</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">Мгновенная передача брони хостес</p>
+
+      <form class="form-grid" onsubmit="submitBooking(event)">
+        <div class="field">
+          <label>Выберите зону отдыха</label>
+          <div class="zone-pills" id="zonePills">
+            <button type="button" class="zone-pill active" data-zone="Основной зал">Основной зал</button>
+            <button type="button" class="zone-pill" data-zone="Лаунж-зал">Лаунж-зал</button>
+            <button type="button" class="zone-pill" data-zone="Секретная коктейльная комната">Коктейльная комната</button>
+            <button type="button" class="zone-pill" data-zone="День рождения (-15%)">День рождения −15%</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="bkDate">Дата визита</label>
+            <input type="date" id="bkDate" required>
+          </div>
+          <div class="field">
+            <label>Количество гостей</label>
+            <div style="display:flex;align-items:center;height:44px;border-radius:10px;border:1px solid var(--emerald-line);background:#0e1511;justify-content:space-between;padding:0 8px">
+              <button type="button" onclick="changeGuests(-1)" style="width:32px;height:32px;border:none;background:rgba(255,255,255,0.06);border-radius:7px;cursor:pointer;font-size:16px">−</button>
+              <strong id="bkGuestsLabel" style="font-size:14px">2 гостя</strong>
+              <button type="button" onclick="changeGuests(1)" style="width:32px;height:32px;border:none;background:rgba(255,255,255,0.06);border-radius:7px;cursor:pointer;font-size:16px">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Удобное время</label>
+          <div class="time-pills" id="timePills">
+            <button type="button" class="time-pill" data-time="13:00">13:00</button>
+            <button type="button" class="time-pill" data-time="15:00">15:00</button>
+            <button type="button" class="time-pill" data-time="18:00">18:00</button>
+            <button type="button" class="time-pill active" data-time="19:30">19:30</button>
+            <button type="button" class="time-pill" data-time="20:30">20:30</button>
+            <button type="button" class="time-pill" data-time="21:30">21:30</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="bkName">Ваше имя</label>
+            <input type="text" id="bkName" placeholder="Например, Анастасия" required>
+          </div>
+          <div class="field">
+            <label for="bkPhone">Телефон</label>
+            <input type="tel" id="bkPhone" placeholder="+7 (999) 000-00-00" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bkComment">Пожелания к столу или событию</label>
+          <input type="text" id="bkComment" placeholder="Столик у окна, паровой коктейль, праздник...">
+        </div>
+
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--muted);cursor:pointer">
+          <input type="checkbox" checked required style="margin-top:3px">
+          <span>Согласен(-на) с политикой обработки персональных данных (виджет бронирования ReMarked).</span>
+        </label>
+
+        <button type="submit" class="btn-primary" style="width:100%">Подтвердить резерв стола</button>
+      </form>
+    </div>
+
+    <div id="bookingSuccessView" class="success-box" style="display:none">
+      <div class="success-icon">✓</div>
+      <h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px;color:var(--sage-light)">Ваша бронь принята!</h3>
+      <p id="bookingSuccessSummary" style="font-size:14px;color:var(--muted)"></p>
+      <p style="font-size:12.5px;color:var(--gold-bright)">Хостес гастробара свяжется с вами в течение нескольких минут для подтверждения деталей.</p>
+      <button type="button" class="btn-secondary" onclick="closeModal('bookingModal')" style="margin-top:8px">Вернуться на сайт</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" onclick="closeModal('cartModal')" aria-label="Закрыть">✕</button>
+    <div id="cartMainView">
+      <div class="section-kicker">Доставка и самовывоз</div>
+      <h3 style="font-family:Georgia,serif;font-weight:400;font-size:23px;color:var(--sage-light)">Ваш гастрономический заказ</h3>
+      <div id="cartItemsContainer" style="margin-top:12px"></div>
+
+      <form id="cartCheckoutForm" class="form-grid" onsubmit="submitOrder(event)" style="display:none">
+        <div class="zone-pills" id="deliveryModePills">
+          <button type="button" class="zone-pill active" data-dmode="delivery" onclick="setDeliveryMode('delivery')">🛵 Доставка курьером</button>
+          <button type="button" class="zone-pill" data-dmode="pickup" onclick="setDeliveryMode('pickup')">🥡 Самовывоз −10% (адрес демо-стенда)</button>
+        </div>
+
+        <div class="field" id="addressFieldWrap">
+          <label for="ordAddress">Адрес доставки (район или метро)</label>
+          <input type="text" id="ordAddress" placeholder="Улица, дом, подъезд, квартира">
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ordName">Ваше имя</label>
+            <input type="text" id="ordName" placeholder="Имя" required>
+          </div>
+          <div class="field">
+            <label for="ordPhone">Телефон</label>
+            <input type="tel" id="ordPhone" placeholder="+7 (999) 000-00-00" required>
+          </div>
+        </div>
+
+        <div style="padding:12px 14px;border-radius:12px;background:#0e1511;border:1px solid var(--emerald-line);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13.5px;color:var(--muted)" id="cartTotalLabel">Итого к оплате:</span>
+          <strong style="font-size:18px;color:var(--gold-bright)" id="cartFinalSum">0 ₽</strong>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%">Отправить заказ на кухню гастробара</button>
+      </form>
+    </div>
+
+    <div id="cartSuccessView" class="success-box" style="display:none">
+      <div class="success-icon">🥢</div>
+      <h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px;color:var(--sage-light)">Заказ передан на кухню!</h3>
+      <p id="cartSuccessText" style="font-size:14px;color:var(--muted)"></p>
+      <button type="button" class="btn-secondary" onclick="closeModal('cartModal')">Отлично</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="mobileNavModal" onclick="if(event.target===this)closeModal('mobileNavModal')">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" onclick="closeModal('mobileNavModal')" aria-label="Закрыть">✕</button>
+    <div style="padding:4px 0 14px;color:var(--sage-light)"><span style="font-family:Georgia,serif;font-size:26px;letter-spacing:8px;color:var(--sage-light);font-weight:600">ГАСТРОБАР</span></div>
+    <div style="display:grid;gap:10px;font-size:16px">
+      <a href="#menu" onclick="closeModal('mobileNavModal')" style="padding:10px 0;border-bottom:1px solid var(--emerald-line)">Интерактивное меню</a>
+      <a href="#experiences" onclick="closeModal('mobileNavModal')" style="padding:10px 0;border-bottom:1px solid var(--emerald-line)">Секретная коктейльная комната и Лаунж</a>
+      <a href="#events" onclick="closeModal('mobileNavModal')" style="padding:10px 0;border-bottom:1px solid var(--emerald-line)">Ваш праздник и скидка −15% в ДР</a>
+      <a href="#chef" onclick="closeModal('mobileNavModal')" style="padding:10px 0;border-bottom:1px solid var(--emerald-line)">Шеф-повар</a>
+      <a href="#contacts" onclick="closeModal('mobileNavModal')" style="padding:10px 0;border-bottom:1px solid var(--emerald-line)">Контакты</a>
+    </div>
+    <div style="margin-top:16px;display:grid;gap:10px">
+      <button type="button" class="btn-primary" onclick="closeModal('mobileNavModal');openBookingModal('Основной зал')">Забронировать стол</button>
+      <a href="tel:+70000000000" class="btn-secondary">+7 (000) 000-00-00</a>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/hedo.js?v=1"></script>
+</body>
+</html>

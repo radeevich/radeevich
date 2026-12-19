@@ -33,9 +33,9 @@ jobs:
           find target -not -path 'target/.git/*' -not -path 'target/.git' -not -name 'target' -type f -delete
           find target -type d -empty -delete
           
-          # Копируем новые файлы из website/ папки
+          # Копируем новые файлы из website/ папки (включая dotfiles: .nojekyll, CNAME и др.)
           if [ -d "source/website" ]; then
-            cp -r source/website/* target/
+            cp -a source/website/. target/
           fi
           
           cd target

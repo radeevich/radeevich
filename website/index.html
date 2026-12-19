@@ -68,6 +68,17 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://radeevich.ru/#website",
+      "url": "https://radeevich.ru/",
+      "name": "Юрий Радеевич · цифровые сервисы для бизнеса",
+      "description": "Разработка цифровых сервисов для бизнеса: веб, Telegram, MAX, VK. Демо-стенды, смета за 24 часа, код и документация заказчику.",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://radeevich.ru/#person"
+      }
+    },
+    {
       "@type": "Person",
       "@id": "https://radeevich.ru/#person",
       "name": "Юрий Радеевич",
@@ -296,7 +307,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/radeevich-home.css?v=platforms-2">
+<link rel="stylesheet" href="/assets/radeevich-home.css?v=platforms-3">
 <script>if (window.location.pathname === '/index.html') { window.history.replaceState(null, '', '/'); }</script>
   <link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
 </head>
@@ -427,7 +438,7 @@
     <a href="/services/web-apps/">Веб-сервисы и приложения</a>
     <a href="/vk-mini-app/">VK Mini App</a>
     <a href="/checklist/">Чек-лист перед стартом</a>
-    <a href="#about" onclick="navigateToSection('about', event)">О разработчике</a>
+    <a href="/about/">О разработчике</a>
     <a href="#faq" onclick="navigateToSection('faq', event)">Вопросы и ответы</a>
   </div>
 </details>
@@ -467,7 +478,7 @@
 <a href="/services/web-apps/"><span>Веб-сервисы и приложения</span><span>→</span></a>
 <a href="/vk-mini-app/"><span>VK Mini App</span><span>→</span></a>
 <a href="#faq" onclick="navigateToSection('faq', event)"><span>Частые вопросы (FAQ)</span><span>→</span></a>
-<a href="#about" onclick="navigateToSection('about', event)"><span>О Юрии</span><span>→</span></a>
+<a href="/about/"><span>О Юрии</span><span>→</span></a>
 <a href="/blog/"><span>Блог &amp; База знаний</span><span>→</span></a>
 <a href="#leadform" onclick="navigateToSection('leadform', event)"><span>Оставить заявку на проект</span><span>→</span></a>
 <a href="https://t.me/radeevich_bot/app" onclick="openExternalFromDrawer('https://t.me/radeevich_bot/app', event)" rel="noopener noreferrer" target="_blank"><span>Открыть Telegram Mini App</span><span>↗</span></a>
@@ -491,19 +502,27 @@
 <!-- 2 FOCUSED HERO CTAS -->
 <div class="hero-actions">
 <a class="btn-primary" href="#leadform" onclick="navigateToSection('leadform', event)" style="background: #0284c7; font-weight:700;">
-<span><svg class="ic" aria-hidden="true"><use href="#ic-chart-column"/></svg> Получить расчёт</span>
+<span><svg class="ic" aria-hidden="true"><use href="#ic-chart-column"/></svg> Получить расчёт за 24 часа</span>
 <span>↓</span>
 </a>
 <a class="btn-secondary" href="/tech/" style="border:1px solid rgba(56,189,248,0.35); color:#f8fafc;">
-<span><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg> Смотреть демо</span>
+<span><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg> Смотреть демо-стенды</span>
 <span>↗</span>
 </a>
 </div>
+<p class="hero-demo-links" style="max-width:1020px; margin:12px auto 0; text-align:center; font-size:12.5px; color:var(--text-muted);">
+  Демо-стенды:
+  <a href="/tech/" style="color:var(--primary); text-decoration:none;">ТЕХНИКА</a> ·
+  <a href="/parfum/" style="color:var(--primary); text-decoration:none;">Парфюмерия</a> ·
+  <a href="/hedo.html" style="color:var(--primary); text-decoration:none;">Гастробар</a> ·
+  <a href="/widget_demo.html" style="color:var(--primary); text-decoration:none;">Виджет</a> ·
+  <a href="/demo/autobiz.html" style="color:var(--primary); text-decoration:none;">Автобиржа</a>
+</p>
 <!-- Proof Strip (Exact 4 Metrics) -->
 <div class="proof-strip">
 <div class="proof-card">
-<div class="proof-num">После ТЗ</div>
-<div class="proof-label">Срок согласуется по объёму проекта</div>
+<div class="proof-num">5 сервисов</div>
+<div class="proof-label">Действующие проекты с открытыми доменами в портфолио</div>
 </div>
 <div class="proof-card">
 <div class="proof-num">от 59 900 ₽</div>
@@ -514,8 +533,27 @@
 <div class="proof-label">Веб · Telegram · MAX · VK</div>
 </div>
 <div class="proof-card">
-<div class="proof-num">Репозиторий клиента — по согласованию</div>
-<div class="proof-label">Репозиторий и исходники — по согласованному порядку</div>
+<div class="proof-num">Расчёт за 24 часа</div>
+<div class="proof-label">Сроки и порядок передачи исходников — в ТЗ и договоре</div>
+</div>
+</div>
+<!-- USP: почему именно я -->
+<div class="usp-row">
+<div class="usp-item">
+<svg class="ic" aria-hidden="true"><use href="#ic-shield-check"/></svg>
+<div><b>Инженер, а не агентство</b><span>Работаю лично: без аккаунт-менеджеров, стажёров и «испорченного телефона»</span></div>
+</div>
+<div class="usp-item">
+<svg class="ic" aria-hidden="true"><use href="#ic-wrench"/></svg>
+<div><b>Код — на вашей стороне</b><span>Исходники и документация передаются по согласованному порядку, без vendor lock-in</span></div>
+</div>
+<div class="usp-item">
+<svg class="ic" aria-hidden="true"><use href="#ic-chart-column"/></svg>
+<div><b>Смета и границы до старта</b><span>Состав работ, критерии приёмки и стоимость фиксируются в ТЗ и договоре</span></div>
+</div>
+<div class="usp-item">
+<svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg>
+<div><b>Сначала рабочая механика</b><span>Один согласованный сценарий и демо-стенд — вместо обещаний «всего сразу»</span></div>
 </div>
 </div>
 </section>
@@ -1290,7 +1328,7 @@
 <div class="res-cta-group">
 <a class="res-cta-btn" href="https://t.me/radeevich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%AE%D1%80%D0%B8%D0%B9%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%A3%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%202%20%D0%9F%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B8%20Mini%20App%20%D0%B7%D0%B0%2059900%20%D1%80%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." rel="noopener noreferrer" target="_blank">Обсудить пример ↗</a>
 <button class="res-calc-btn" onclick="applyWebFinderToCalc('ecom')" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-calculator"/></svg> Рассчитать в смете ↓</button>
-<a class="res-demo-btn" href="https://radeevich.ru/food.html" rel="noopener noreferrer" target="_blank"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg> Тест демо Рационы ↗</a>
+<a class="res-demo-btn" href="https://t.me/radeevich_bot/app" rel="noopener noreferrer" target="_blank"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg> Демо Рационы в Telegram ↗</a>
 </div>
 </div>
 </div>
@@ -1363,7 +1401,7 @@
     <div>
       <div style="background:#0f172a; border: 1px solid rgba(56, 189, 248, 0.3); border-radius:18px; padding: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.6);">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom:1px solid rgba(255,255,255,0.08);">
-          <img src="yuri_radeevich.png" alt="Юрий Радеевич" style="width:40px; height:40px; border-radius:50%; border:2px solid #38bdf8; object-fit:cover;">
+          <img loading="lazy" decoding="async" src="yuri_radeevich.png" alt="Юрий Радеевич" style="width:40px; height:40px; border-radius:50%; border:2px solid #38bdf8; object-fit:cover;">
           <div>
             <div style="font-size:14px; font-weight:700; color:#fff; display:flex; align-items:center; gap:6px;">
               Юрий Радеевич · Telegram Bot <span style="font-size:11px; color:#4ade80;">● bot</span>
@@ -1449,7 +1487,7 @@
 </div>
 <div class="case-footer">
 <span class="case-term">Интерактивный стенд</span>
-<a class="case-cta" href="https://radeevich.ru/food.html" rel="noopener noreferrer" target="_blank">Тест демо вживую ↗</a>
+<a class="case-cta" href="https://t.me/radeevich_bot/app" rel="noopener noreferrer" target="_blank">Демо в Telegram ↗</a>
 </div>
 </div>
 
@@ -2235,7 +2273,7 @@
 <div class="footer-grid">
 <div class="footer-col">
 <h4>Юрий Радеевич · цифровые сервисы</h4>
-<p>Помогаю бизнесу запускать цифровые сервисы: веб-приложения, боты и Mini Apps для Telegram и MAX.</p>
+<p>Помогаю бизнесу запускать цифровые сервисы: веб-приложения, боты и Mini Apps для Telegram, MAX и VK.</p>
 <p>Состав работ, стоимость, оплата, документы и передача результата согласуются до начала проекта.</p>
 <p>Прямой контакт: <a href="https://t.me/radeevich" target="_blank" rel="noopener noreferrer" style="display:inline; color:var(--primary);">Telegram @radeevich</a></p>
 <p>Открытый код: <a href="https://github.com/radeevich" target="_blank" rel="noopener noreferrer" style="display:inline; color:var(--primary);">GitHub @radeevich ↗</a></p>
@@ -2246,7 +2284,7 @@
 <a href="#tripwire" onclick="navigateToSection('tripwire', event)">Экспресс-аудит (условия согласуются)</a>
 <a href="#services" onclick="navigateToSection('services', event)">Каталог решений</a>
 <a href="#cases" onclick="navigateToSection('cases', event)">Примеры и демонстрации</a>
-<a href="#about" onclick="navigateToSection('about', event)">О разработчике</a>
+<a href="/about/">О разработчике</a>
 <a href="#quality" onclick="navigateToSection('quality', event)">Что согласуем до старта</a>
 <a href="#calculator" onclick="navigateToSection('calculator', event)">Предварительные ориентиры</a>
 <a href="https://vc.ru/id6138759" target="_blank" rel="noopener noreferrer">Статьи на VC.ru ↗</a>
@@ -2411,8 +2449,8 @@
         sub: 'Тарифы внешних сервисов и инфраструктуры оцениваются отдельно',
         cta: 'https://t.me/radeevich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%AE%D1%80%D0%B8%D0%B9%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20E-commerce%20Mini%20App',
         ctaText: 'Обсудить пример ↗',
-        demoUrl: 'https://radeevich.ru/food.html',
-        demoText: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-eye\"/></svg> Тест демо Рационы ↗'
+        demoUrl: 'https://t.me/radeevich_bot/app',
+        demoText: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-eye\"/></svg> Демо Рационы в Telegram ↗'
       },
       service: {
         title: '<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#ic-stethoscope\"/></svg> Запись на приём / Квиз квалификации клиентов',
