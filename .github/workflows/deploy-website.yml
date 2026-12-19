@@ -1,28 +1,52 @@
-name: Deploy Website
+name: Deploy Website to GitHub Pages
+
 on:
   workflow_dispatch:
     inputs:
       deploy_message:
-        description: 'Deploy message'
+        description: 'Commit message for deployment'
         required: true
-        default: 'Update website'
+        default: 'Deploy website updates'
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout website repo
+      - name: Checkout source repo
+        uses: actions/checkout@v4
+        with:
+          repository: radeevich/radeevich
+          ref: main
+          path: source
+
+      - name: Checkout target repo
         uses: actions/checkout@v4
         with:
           repository: radeevich/radeevich.github.io
           token: ${{ secrets.DEPLOY_TOKEN }}
-          path: website
+          ref: main
+          path: target
 
-      - name: Deploy changes
+      - name: Copy website files
         run: |
-          cd website
+          # Удаляем старые файлы (кроме .git)
+          find target -not -path 'target/.git/*' -not -path 'target/.git' -not -name 'target' -type f -delete
+          find target -type d -empty -delete
+          
+          # Копируем новые файлы из website/ папки
+          if [ -d "source/website" ]; then
+            cp -r source/website/* target/
+          fi
+          
+          cd target
           git config user.name "Yuri Radeevich"
           git config user.email "yuri@radeevich.ru"
           
-          # Здесь будет логика деплоя
-          echo "Deploy completed"
+          git add -A
+          git diff --cached --quiet || git commit -m "${{ github.event.inputs.deploy_message }}"
+          git push
+
+      - name: Deployment complete
+        run: |
+          echo "✅ Website deployed successfully!"
+          echo "Check: https://radeevich.ru"
