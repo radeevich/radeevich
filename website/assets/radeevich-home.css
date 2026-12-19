@@ -2070,3 +2070,19 @@
 @media (max-width: 380px) {
   .hero-title { font-size: 23px !important; }
 }
+
+/* hero CTA mobile polish */
+@media (max-width: 640px) {
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 18px;
+    font-size: 14px;
+  }
+  .hero-demo-links { padding: 0 6px; line-height: 1.9; }
+}
+@media (max-width: 380px) {
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary { font-size: 13px; padding: 13px 12px; }
+}
